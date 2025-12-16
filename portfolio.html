@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santoshini - Full Stack Developer Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+<style>
+html{
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #0a0a0a;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    background: rgba(0, 0, 0, 0.4);
+    border-bottom: 1px solid #222;
+    z-index: 9999;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #ff00cc, #00d4ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.menu-toggle{
+    display:none;
+    font-size:26px;
+    cursor:pointer;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 18px;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 150px 20px 120px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 50px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #ff00cc, #00d4ff);
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: glow 4s infinite alternate;
+}
+
+@keyframes glow {
+    0% { text-shadow: 0 0 10px #ff00cc; }
+    100% { text-shadow: 0 0 20px #00d4ff; }
+}
+
+.cta-buttons button {
+    padding: 12px 25px;
+    font-size: 18px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: linear-gradient(90deg, #6a00ff, #ff009d);
+    color: white;
+    transition: 0.3s;
+}
+
+/* SECTIONS */
+section {
+    padding: 90px 20px;
+    max-width: 1000px;
+    margin: auto;
+    z-index: 2;
+    position: relative;
+    scroll-margin-top: 90px;
+}
+
+.section-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #00d4ff;
+    text-align: center;
+}
+
+/* ABOUT */
+.profile-pic {
+    display:block;
+    margin: 0 auto 25px;
+    width:200px;
+    height:250px;
+    border-radius:0;
+    border:3px solid #00d4ff;
+    object-fit:cover;
+}
+
+/* CARD */
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #15344f;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #00d4ff;
+}
+
+/* SKILLS */
+.bar {
+    width: 100%;
+    background: #333;
+    height: 8px;
+    border-radius: 5px;
+    margin-top: 5px;
+}
+
+.fill {
+    height: 100%;
+    background: #ff4fd8;
+    border-radius: 5px;
+}
+
+.fill2 {
+    height: 100%;
+    background: #00eaff;
+    border-radius: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #111;
+    margin-top: 40px;
+}
+
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+/* MOBILE VIEW */
+@media(max-width:768px){
+    .menu-toggle{
+        display:block;
+    }
+    .nav-links{
+        position:absolute;
+        top:65px;
+        right:0;
+        background:#000;
+        flex-direction:column;
+        width:100%;
+        display:none;
+        text-align:center;
+        padding:20px 0;
+    }
+    .nav-links.active{
+        display:flex;
+    }
+    h1{
+        font-size:36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="top"></div>
+
+<nav class="navbar">
+    <div class="logo">SANTHOSHINI</div>
+    <i class="fas fa-bars menu-toggle" onclick="toggleMenu()"></i>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Certificates</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<div id="particles-js"></div>
+
+<header>
+    <h1>Hi, I'm Santoshini</h1>
+    <p>Full Stack Web Developer | Student</p>
+    <div class="cta-buttons">
+        <button onclick="document.getElementById('projects').scrollIntoView()">View Projects</button>
+        <a href="c:\Users\santh\OneDrive\Pictures\Resume.jpeg" target="_blank">
+        <button onclick="window.open('Resume.jpeg')">Download Resume</button>
+        </a>
+    </div>
+</header>
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+    <img src="C:\Users\santh\OneDrive\Pictures\photo.jpg" class="profile-pic" alt="Profile Photo">
+    <p style="text-align:center;">
+        I am a motivated student with a strong interest in <b>Full Stack Web Development</b>
+        I enjoy working with frontend and backend technologies and continuously improving my skills through practice, learning, and experimentation.I am committed to developing my technical abilities and preparing myself for a successful careerin the software industry.<br><br>
+        <b>CGPA up to 6th Semester: 8.1</b><br><br>
+    </p>
+</section>
+
+<section id="projects">
+    <h2 class="section-title">Projects</h2>
+
+    <div class="card" onclick="window.open('TNSCST.pdf')">
+        <h3>📄 Driver Drowsiness Detection System (TNSCST)</h3>
+        <a href="file:///C:/Users/santh/OneDrive/Documents/TNSCST.pdf" target="_blank">
+        <p>Click to view project report</p>
+        </a>
+    </div>
+
+    <div class="card" onclick="window.open('FINAL REPORT.pdf')">
+        <h3>📄 Crop Recommendation System (Mini Project)</h3>
+        <a href="file:///C:/Users/santh/OneDrive/Documents/FINAL%20REPORT.pdf" target="_blank">
+        <p>Click to view mini project report</p>
+        </a>
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="section-title">My Skills</h2>
+
+    <div class="card">
+        <h3>Frontend Development</h3>
+        HTML<div class="bar"><div class="fill" style="width:70%"></div></div>
+        CSS<div class="bar"><div class="fill" style="width:85%"></div></div>
+        JavaScript<div class="bar"><div class="fill" style="width:75%"></div></div>
+        React JS<div class="bar"><div class="fill" style="width:70%"></div></div>
+    </div>
+
+    <div class="card">
+        <h3>Backend</h3>
+        Node.js<div class="bar"><div class="fill2" style="width:70%"></div></div>
+        Express.js<div class="bar"><div class="fill2" style="width:65%"></div></div>
+        Python Basics<div class="bar"><div class="fill2" style="width:60%"></div></div>
+    </div>
+
+    <div class="card">
+        <h3>Database</h3>
+        MongoDB Basics<div class="bar"><div class="fill" style="width:40%"></div></div>
+        SQL Basics<div class="bar"><div class="fill" style="width:65%"></div></div>
+    </div>
+</section>
+
+<section id="certifications">
+    <h2 class="section-title">My Certifications</h2>
+
+    <div class="card">Diploma in Computer Application (DCA)</div>
+    <div class="card">Full Stack Web Development – Edutantr, Bangalore</div>
+    <div class="card">MongoDB Certification</div>
+    <div class="card">Artificial Intelligence Program – Blink Foundation</div>
+    <div class="card">UI/UX Workshop – Skill Dragon</div>
+    <div class="card">Human Computer Interaction (HCI) – NPTEL</div>
+    <div class="card">Internet of Things (IoT) – NPTEL</div>
+</section>
+
+<section id="contact">
+    <h2 class="section-title">Contact Me</h2>
+    <p style="text-align:center;">
+        <b>Mobile:</b> 7010257506<br>
+        <b>Email:</b> santhoshini3333@gmail.com<br>
+        <b>Location:</b> Tamil Nadu
+    </p>
+</section>
+
+<footer>
+    <p>© 2025 Santoshini - Portfolio</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+particlesJS("particles-js", {
+  particles: {
+    number: { value: 80 },
+    size: { value: 3 },
+    color: { value: "#00d4ff" },
+    line_linked: { enable: true, color: "#00d4ff" },
+    move: { speed: 2 }
+  }
+});
+</script>
+
+</body>
+</html>
+
+
+    
